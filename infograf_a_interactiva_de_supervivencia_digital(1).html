@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía Interactiva - Kit de Supervivencia Digital</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#eedeff',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        danger: {
+                            500: '#ef4444',
+                            600: '#dc2626',
+                        },
+                        safe: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b4b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6d28d9;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden">
+
+    <!-- Header & Language Selector -->
+    <header class="border-b border-indigo-950 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-4">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-3">
+                <div class="bg-brand-600 p-2.5 rounded-xl shadow-lg shadow-brand-500/20">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+                        <span id="txt-nav-title">KIT DE SUPERVIVENCIA DIGITAL</span>
+                        <span class="text-xs bg-brand-500/20 text-brand-300 px-2 py-0.5 rounded-full border border-brand-500/30">EPNF</span>
+                    </h1>
+                    <p class="text-xs text-slate-400" id="txt-nav-subtitle">Tu móvil, tu espacio, tu libertad</p>
+                </div>
+            </div>
+
+            <!-- Lang Switcher -->
+            <div class="flex items-center bg-slate-950 rounded-lg p-1 border border-indigo-950">
+                <button onclick="setLanguage('es')" id="btn-lang-es" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 bg-brand-600 text-white">
+                    Español
+                </button>
+                <button onclick="setLanguage('fr')" id="btn-lang-fr" class="px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 text-slate-400 hover:text-slate-200">
+                    Français
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Hero Visual -->
+    <section class="relative overflow-hidden py-16 px-4 border-b border-indigo-950 bg-gradient-to-b from-indigo-950/20 via-slate-950 to-slate-950">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(139,92,246,0.08),transparent_45%)]"></div>
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-brand-500/10 text-brand-300 border border-brand-500/20 mb-6">
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></span>
+                <span id="hero-tag">Manual Visual Interactivo</span>
+            </span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight" id="hero-title">
+                Visualiza tu Autodefensa contra la <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Ciberviolencia</span>
+            </h2>
+            <p class="text-base sm:text-lg text-slate-400 max-w-2xl mx-auto mb-8" id="hero-desc">
+                Explora los gráficos interactivos diseñados para comprender, prevenir y actuar de forma inmediata frente al acoso y el control digital.
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="#radar" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 font-semibold text-sm transition-all shadow-lg shadow-brand-600/20 hover:scale-[1.02] flex items-center gap-2">
+                    <span id="btn-hero-1">Explorar Radar de Riesgos</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </a>
+                <a href="#escudo" class="px-5 py-3 rounded-xl bg-slate-900 border border-indigo-900 hover:border-brand-500/50 font-semibold text-sm transition-all flex items-center gap-2 text-slate-300 hover:text-white">
+                    <span id="btn-hero-2">Ver Escudo Protector</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation Tabs for Sections -->
+    <nav class="sticky top-[73px] z-40 bg-slate-950/90 border-b border-indigo-950 backdrop-blur px-4">
+        <div class="max-w-6xl mx-auto flex overflow-x-auto gap-1 py-3 justify-start md:justify-center no-scrollbar">
+            <a href="#radar" class="tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 text-slate-300 hover:text-white transition whitespace-nowrap active border border-transparent" id="tab-1">1. Radar de Amenazas</a>
+            <a href="#escudo" class="tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap border border-transparent" id="tab-2">2. Capas de Prevención</a>
+            <a href="#ruta" class="tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap border border-transparent" id="tab-3">3. Protocolo de Emergencia</a>
+            <a href="#epnf" class="tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap border border-transparent" id="tab-5">4. Cortafuegos EPNF</a>
+            <a href="#aliados" class="tab-btn px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition whitespace-nowrap border border-transparent" id="tab-4">5. Mapa de Aliados</a>
+        </div>
+    </nav>
+
+    <!-- SECTION 1: RADAR DE LA CIBERVIOLENCIA -->
+    <section id="radar" class="py-20 px-4 max-w-6xl mx-auto scroll-mt-24">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-brand-400 uppercase tracking-widest" id="cap-1-num">Capítulo 1</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" id="cap-1-title">Nombra la Violencia: El Radar de Riesgos</h3>
+            <p class="text-slate-400 max-w-xl mx-auto mt-2 text-sm" id="cap-1-desc">
+                Haz clic sobre cualquier amenaza tecnológica para revelar cómo opera y el consejo de supervivencia digital aplicable.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+            <!-- Left Panel: Grid of Threats -->
+            <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4" id="threats-grid">
+                <!-- Dynamic cards filled by Javascript -->
+            </div>
+
+            <!-- Right Panel: Threat Inspector Details -->
+            <div class="sticky top-40 bg-gradient-to-b from-indigo-950/40 to-slate-900 border border-indigo-900/60 rounded-2xl p-6 shadow-xl shadow-brand-900/5" id="inspector-card">
+                <div class="flex items-center gap-3 mb-4">
+                    <div id="inspector-icon" class="p-3 bg-red-500/10 text-red-400 rounded-xl">
+                        <!-- Dynamic SVG Icon -->
+                    </div>
+                    <div>
+                        <span class="text-xs uppercase font-extrabold text-red-400 tracking-wider" id="inspector-subtitle">AMENAZA SELECCIONADA</span>
+                        <h4 class="text-xl font-bold text-white leading-tight" id="inspector-title">Selecciona una tarjeta</h4>
+                    </div>
+                </div>
+                <div class="border-t border-indigo-950/60 my-4"></div>
+                <p class="text-sm text-slate-300 leading-relaxed mb-6" id="inspector-desc">
+                    La ciberviolencia adopta muchas formas a menudo sutiles. Selecciona una de las amenazas de la izquierda para ver su explicación y consejos de acción detallados.
+                </p>
+                <div class="bg-indigo-950/30 border border-brand-500/20 rounded-xl p-4" id="inspector-advice-box">
+                    <span class="text-xs font-bold text-brand-300 uppercase tracking-wide block mb-1 flex items-center gap-1">
+                        <svg class="w-3.5 h-3.5 text-brand-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                        Consejo de Supervivencia
+                    </span>
+                    <p class="text-xs text-slate-400 leading-relaxed" id="inspector-advice">
+                        Nadie tiene derecho a invadir tu privacidad. Configura correctamente tus dispositivos para protegerte.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: EL ESCUDO DE PREVENCIÓN -->
+    <section id="escudo" class="py-20 px-4 bg-slate-900/30 border-y border-indigo-950 scroll-mt-24">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest" id="cap-2-num">Capítulo 2</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" id="cap-2-title">Escúdate: Las 4 Capas de Prevención Activa</h3>
+                <p class="text-slate-400 max-w-xl mx-auto mt-2 text-sm" id="cap-2-desc">
+                    La prevención es tu autodefensa digital. Haz clic en las diferentes capas del escudo para ver cómo blindar tu sistema de comunicación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left: Shield Interactive SVG Graphic -->
+                <div class="lg:col-span-5 flex justify-center py-6">
+                    <div class="relative w-80 h-80 flex items-center justify-center">
+                        <!-- Shield Core -->
+                        <div class="absolute inset-0 bg-brand-500/5 rounded-full animate-pulse blur-xl"></div>
+                        
+                        <!-- Visual Shield Layers -->
+                        <svg class="w-full h-full transform transition duration-500" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Outer Ring - Capa 4 -->
+                            <path id="shield-ring-4" class="cursor-pointer transition-all duration-300 hover:stroke-brand-400 stroke-[5] stroke-slate-700" d="M100 15 A85 85 0 0 1 185 100 A85 85 0 0 1 100 185 A85 85 0 0 1 15 100 A85 85 0 0 1 100 15" onclick="selectShieldLayer(4)"/>
+                            <!-- Mid Outer Ring - Capa 3 -->
+                            <path id="shield-ring-3" class="cursor-pointer transition-all duration-300 hover:stroke-brand-400 stroke-[5] stroke-slate-600" d="M100 32 A68 68 0 0 1 168 100 A68 68 0 0 1 100 168 A68 68 0 0 1 32 100 A68 68 0 0 1 100 32" onclick="selectShieldLayer(3)"/>
+                            <!-- Mid Inner Ring - Capa 2 -->
+                            <path id="shield-ring-2" class="cursor-pointer transition-all duration-300 hover:stroke-brand-400 stroke-[5] stroke-slate-500" d="M100 49 A51 51 0 0 1 151 100 A51 51 0 0 1 100 151 A51 51 0 0 1 49 100 A51 51 0 0 1 100 49" onclick="selectShieldLayer(2)"/>
+                            
+                            <!-- Inner Solid Shield - Capa 1 -->
+                            <path id="shield-core" class="cursor-pointer transition-all duration-300 fill-brand-600/20 hover:fill-brand-500/40 stroke-2 stroke-brand-500" d="M100 58 C108 58 135 60 135 60 C135 60 140 100 120 125 C108 140 100 145 100 145 C100 145 92 140 80 125 C60 100 65 60 65 60 C65 60 92 58 100 58 Z" onclick="selectShieldLayer(1)"/>
+                            
+                            <!-- Center Icon Lock -->
+                            <g transform="translate(90, 85)" class="pointer-events-none text-brand-300">
+                                <path fill="currentColor" d="M12 15v2a1 1 0 1 1-2 0v-2a1 1 0 1 1 2 0z"/>
+                                <path stroke="currentColor" stroke-width="1.5" d="M5 11h10a1 1 0 0 1 1 1v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-5a1 1 0 0 1 1-1z"/>
+                                <path stroke="currentColor" stroke-width="1.5" d="M7 11V8a3 3 0 0 1 6 0v3"/>
+                            </g>
+                        </svg>
+
+                        <!-- Float Labels to guide user -->
+                        <div class="absolute -top-2 left-1/2 -translate-x-1/2 bg-slate-900 border border-slate-700 px-2 py-0.5 rounded-md text-[10px] text-slate-400 font-semibold" id="lbl-layer-4">Capa 4: Geolocalización</div>
+                        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-brand-600 border border-brand-400 px-3 py-1 rounded-full text-xs text-white font-extrabold shadow-lg" id="lbl-layer-interactive">Capas Interactivas</div>
+                    </div>
+                </div>
+
+                <!-- Right: Explanatory Dynamic Panel -->
+                <div class="lg:col-span-7 flex flex-col gap-4">
+                    <!-- Layer Selection Indicators -->
+                    <div class="flex gap-2" id="layer-tabs-container">
+                        <button onclick="selectShieldLayer(1)" id="layer-tab-1" class="flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border transition-all duration-300 bg-brand-600/20 border-brand-500 text-brand-300">
+                            CAPA 1: Acceso
+                        </button>
+                        <button onclick="selectShieldLayer(2)" id="layer-tab-2" class="flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border border-indigo-950 text-slate-400 bg-slate-900/40 hover:bg-slate-900">
+                            CAPA 2: Sesiones
+                        </button>
+                        <button onclick="selectShieldLayer(3)" id="layer-tab-3" class="flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border border-indigo-950 text-slate-400 bg-slate-900/40 hover:bg-slate-900">
+                            CAPA 3: Contenidos
+                        </button>
+                        <button onclick="selectShieldLayer(4)" id="layer-tab-4" class="flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border border-indigo-950 text-slate-400 bg-slate-900/40 hover:bg-slate-900">
+                            CAPA 4: Rastreo
+                        </button>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="bg-slate-900/60 border border-indigo-900/50 rounded-2xl p-6 min-h-[280px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-extrabold text-white" id="layer-title">Capa de Autenticación de Acceso</h4>
+                                <span class="bg-brand-500/10 text-brand-300 px-3 py-1 rounded-full border border-brand-500/20 text-xs font-bold" id="layer-badge">CAPA 1</span>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed mb-4" id="layer-desc">
+                                El "Cerrojo" de Seguridad: Tu primera barrera debe bloquear cualquier acceso no autorizado. Nunca confíes solo en una contraseña básica. Activa siempre la Verificación en Dos Pasos (2FA).
+                            </p>
+                        </div>
+
+                        <!-- Action/Tips Checkbox Area -->
+                        <div class="bg-indigo-950/20 rounded-xl p-4 border border-indigo-900/50">
+                            <h5 class="text-xs font-bold text-slate-300 uppercase tracking-wide mb-2" id="layer-tips-title">Pasos Prácticos de Configuración</h5>
+                            <ul class="space-y-2 text-xs text-slate-400" id="layer-tips-list">
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Activa la Verificación en 2 Pasos (2FA) en todos tus perfiles esenciales.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Usa apps de autenticación como Google Authenticator o Authy en lugar de SMS.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: LA RUTA DEL PROTOCOLO DE EMERGENCIA -->
+    <section id="ruta" class="py-20 px-4 max-w-6xl mx-auto scroll-mt-24">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-brand-400 uppercase tracking-widest" id="cap-3-num">Capítulo 3</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" id="cap-3-title">Defiéndete: Protocolo de Emergencia</h3>
+            <p class="text-slate-400 max-w-xl mx-auto mt-2 text-sm" id="cap-3-desc">
+                Si las medidas de prevención fallaron, activa esta hoja de ruta inmediata. Haz clic en cada paso para ver las instrucciones críticas.
+            </p>
+        </div>
+
+        <!-- Timeline Steps Route -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+            <!-- Connecting line background (Desktop only) -->
+            <div class="hidden md:block absolute top-[44px] left-[15%] right-[15%] h-0.5 bg-indigo-950 -z-10"></div>
+
+            <!-- STEP 1 -->
+            <div class="bg-slate-900/60 border border-indigo-900 rounded-2xl p-6 relative cursor-pointer hover:border-brand-500/50 transition-all group" onclick="showEmergencyStep(1)">
+                <div class="w-12 h-12 rounded-xl bg-indigo-950 border border-brand-500/30 flex items-center justify-center font-black text-brand-400 text-lg mb-4 shadow-lg group-hover:bg-brand-600 group-hover:text-white transition-all" id="emergency-step-btn-1">
+                    1
+                </div>
+                <h4 class="text-base font-bold text-white mb-2" id="em-title-1">Guarda las Pruebas</h4>
+                <p class="text-xs text-slate-400 leading-relaxed" id="em-desc-1">
+                    Haz capturas con URL, fecha y hora. Registra todo inmediatamente antes de que el agresor intente borrar el contenido.
+                </p>
+            </div>
+
+            <!-- STEP 2 -->
+            <div class="bg-slate-900/60 border border-indigo-900 rounded-2xl p-6 relative cursor-pointer hover:border-brand-500/50 transition-all group" onclick="showEmergencyStep(2)">
+                <div class="w-12 h-12 rounded-xl bg-indigo-950 border border-brand-500/30 flex items-center justify-center font-black text-brand-400 text-lg mb-4 shadow-lg group-hover:bg-brand-600 group-hover:text-white transition-all" id="emergency-step-btn-2">
+                    2
+                </div>
+                <h4 class="text-base font-bold text-white mb-2" id="em-title-2">Botón del Pánico</h4>
+                <p class="text-xs text-slate-400 leading-relaxed" id="em-desc-2">
+                    Corta la raíz. Cambia la contraseña de tu cuenta de correo vinculada utilizando caracteres complejos e inesperados.
+                </p>
+            </div>
+
+            <!-- STEP 3 -->
+            <div class="bg-slate-900/60 border border-indigo-900 rounded-2xl p-6 relative cursor-pointer hover:border-brand-500/50 transition-all group" onclick="showEmergencyStep(3)">
+                <div class="w-12 h-12 rounded-xl bg-indigo-950 border border-brand-500/30 flex items-center justify-center font-black text-brand-400 text-lg mb-4 shadow-lg group-hover:bg-brand-600 group-hover:text-white transition-all" id="emergency-step-btn-3">
+                    3
+                </div>
+                <h4 class="text-base font-bold text-white mb-2" id="em-title-3">Bloqueo y Reporte Colectivo</h4>
+                <p class="text-xs text-slate-400 leading-relaxed" id="em-desc-3">
+                    No lo afrontes a solas. Bloquea sin avisar y coordina con tu círculo de confianza para realizar reportes masivos a la plataforma.
+                </p>
+            </div>
+        </div>
+
+        <!-- Emergency Steps Visual Detail Drawer -->
+        <div class="mt-8 bg-slate-900 border border-brand-500/30 rounded-2xl p-6" id="em-detail-box">
+            <h4 class="text-lg font-bold text-white mb-3" id="em-detail-title">Instrucciones Detalladas para el Paso 1</h4>
+            <div class="text-sm text-slate-300 space-y-3 leading-relaxed" id="em-detail-desc">
+                Crea capturas donde sea claramente visible la barra de dirección web (URL), el nombre de usuario del perfil, la fecha, hora y texto del ataque. Almacena este contenido fuera de tu dispositivo (en el Cloud de forma oculta o compártelo de inmediato con un amigo de confianza).
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: EL CORTAFUEGOS HUMANO (EPNF) -->
+    <section id="epnf" class="py-20 px-4 bg-slate-900/30 border-t border-indigo-950 scroll-mt-24">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-brand-400 uppercase tracking-widest" id="cap-5-num">Capítulo 5</span>
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" id="cap-5-title">El Cortafuegos Humano (Modelo EPNF)</h3>
+                <p class="text-slate-400 max-w-xl mx-auto mt-2 text-sm" id="cap-5-desc">
+                    El Entorno Personal de Navegación Fiable es tu mayor escudo humano. Tres personas que actúan como guardianes de tu realidad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Column: Circular SVG Concept -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="relative w-72 h-72">
+                        <!-- Orbit Rings -->
+                        <div class="absolute inset-4 rounded-full border border-dashed border-indigo-900/60 animate-[spin_40s_linear_infinite]"></div>
+                        
+                        <!-- Core Avatar (User) -->
+                        <div class="absolute inset-[92px] rounded-full bg-indigo-950 border-2 border-brand-500 flex items-center justify-center flex-col z-10 shadow-lg">
+                            <span class="text-[10px] uppercase font-bold text-slate-400">TÚ</span>
+                            <svg class="w-8 h-8 text-white mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 009 11.571V9a4 4 0 018 0v2.571c0 .292.052.574.151.841M14 20h2V6a2 2 0 00-2-2H8a2 2 0 00-2 2v14M6 20h2a2 2 0 002-2v-4a2 2 0 00-2-2H6a2 2 0 00-2 2v4a2 2 0 002 2z"/></svg>
+                        </div>
+
+                        <!-- Guardian 1 -->
+                        <div class="absolute top-0 left-1/2 -translate-x-1/2 bg-slate-900 border border-emerald-500 p-2.5 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-500/10 z-20">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-xs font-bold text-white whitespace-nowrap" id="guard-title-1">Guardián 1</span>
+                        </div>
+
+                        <!-- Guardian 2 -->
+                        <div class="absolute bottom-4 left-4 bg-slate-900 border border-emerald-500 p-2.5 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-500/10 z-20">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-xs font-bold text-white whitespace-nowrap" id="guard-title-2">Guardián 2</span>
+                        </div>
+
+                        <!-- Guardian 3 -->
+                        <div class="absolute bottom-4 right-4 bg-slate-900 border border-emerald-500 p-2.5 rounded-xl flex items-center gap-1.5 shadow-lg shadow-emerald-500/10 z-20">
+                            <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+                            <span class="text-xs font-bold text-white whitespace-nowrap" id="guard-title-3">Guardián 3</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Concept Explanation with envelope strategy -->
+                <div class="lg:col-span-7 flex flex-col gap-6">
+                    <h4 class="text-xl font-bold text-white" id="epnf-subtitle">¿Cómo funciona un cortafuegos de supervivencia digital?</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed" id="epnf-body">
+                        No intentes lidiar con la manipulación y la vigilancia cibernética de manera aislada. Un grupo mínimo de tres personas de confianza actúa como un termómetro de la realidad para mantenerte a salvo.
+                    </p>
+
+                    <!-- The Envelope Strategy -->
+                    <div class="bg-indigo-950/20 border border-brand-500/20 rounded-2xl p-5 flex gap-4 items-start">
+                        <div class="p-3 bg-brand-500/10 text-brand-300 rounded-xl shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-base font-bold text-white mb-1.5" id="envelope-title">La Estrategia del Sobre de Seguridad</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed" id="envelope-desc">
+                                Entrega un sobre cerrado con copias físicas de tus credenciales de seguridad indispensables (códigos de recuperación de correo, código PUK, claves maestras) a uno de tus guardianes. Si tu cuenta o dispositivo es hackeado y controlado por tu agresor, tendrás un plan B seguro para recuperar tu identidad fuera de tu domicilio.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: MAPA DE ALIADOS -->
+    <section id="aliados" class="py-20 px-4 max-w-6xl mx-auto scroll-mt-24">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-brand-400 uppercase tracking-widest" id="cap-4-num">Capítulo 4</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1" id="cap-4-title">Tus Aliados y Marco Legal Belga</h3>
+            <p class="text-slate-400 max-w-xl mx-auto mt-2 text-sm" id="cap-4-desc">
+                Conoce las instituciones públicas y de ayuda social en Bélgica dispuestas a proteger tu libertad digital. No estás sola/solo.
+            </p>
+        </div>
+
+        <!-- Visual Layout of Support Directory -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Cell Eva -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-brand-500/40 transition flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] font-bold text-red-400 bg-red-400/10 px-2 py-0.5 rounded-full uppercase" id="cat-urg">URGENTE</span>
+                    <h4 class="text-lg font-bold text-white mt-2">Célula EVA</h4>
+                    <p class="text-xs text-slate-400 mt-2" id="dir-eva">Unidad de policía de Bruselas especialmente formada para tratar con mujeres y minorías víctimas de violencia de género digital.</p>
+                </div>
+                <div class="mt-6 border-t border-indigo-950/60 pt-4 text-xs text-slate-300 space-y-1">
+                    <div>📞 <span class="font-bold">02 279 75 39</span></div>
+                    <div class="text-slate-400">📍 Rue du Marché au Charbon 30</div>
+                </div>
+            </div>
+
+            <!-- Écoute Violences -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-brand-500/40 transition flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] font-bold text-brand-300 bg-brand-500/10 px-2 py-0.5 rounded-full uppercase" id="cat-sop">Apoyo Emocional</span>
+                    <h4 class="text-lg font-bold text-white mt-2">Écoute Violences</h4>
+                    <p class="text-xs text-slate-400 mt-2" id="dir-ecoute">Línea telefónica de ayuda gratuita y totalmente anónima para escuchar, asesorar y acompañar en momentos críticos de violencia.</p>
+                </div>
+                <div class="mt-6 border-t border-indigo-950/60 pt-4 text-xs text-slate-300 space-y-1">
+                    <div>📞 <span class="font-bold">0800 30 030</span></div>
+                    <div class="text-slate-400">🕒 24/7 Gratis & Anónimo</div>
+                </div>
+            </div>
+
+            <!-- Maisons de Justice -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-brand-500/40 transition flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded-full uppercase" id="cat-leg">Ayuda Legal</span>
+                    <h4 class="text-lg font-bold text-white mt-2">Maisons de Justice</h4>
+                    <p class="text-xs text-slate-400 mt-2" id="dir-maisons">Espacios comunitarios de justicia que proveen abogados y asistentes sociales independientes de manera gratuita para guiarte en denuncias.</p>
+                </div>
+                <div class="mt-6 border-t border-indigo-950/60 pt-4 text-xs text-slate-300">
+                    <span class="text-xs font-bold text-emerald-400" id="dir-maisons-footer">Gratuito en cada municipio</span>
+                </div>
+            </div>
+
+            <!-- WOMEN-NOW / CPAS -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 hover:border-brand-500/40 transition flex flex-col justify-between">
+                <div>
+                    <span class="text-[10px] font-bold text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full uppercase" id="cat-soc">Apoyo Social</span>
+                    <h4 class="text-lg font-bold text-white mt-2">WOMEN-NOW</h4>
+                    <p class="text-xs text-slate-400 mt-2" id="dir-women">Servicio dedicado a dar asistencia jurídica, psicosocial, apoyo al migrante y acompañamiento especializado frente al control.</p>
+                </div>
+                <div class="mt-6 border-t border-indigo-950/60 pt-4 text-xs text-slate-300 space-y-1">
+                    <div>📞 <span class="font-bold">+32 493 47 47 57</span></div>
+                    <div class="text-slate-400" id="dir-women-sub">Asociación plurilingüe</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Belgian Migrant Info Card Block -->
+        <div class="mt-8 bg-indigo-950/20 border border-brand-500/20 rounded-2xl p-6">
+            <h4 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                <svg class="w-5 h-5 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3"/></svg>
+                <span id="mig-title">¿Cuáles son tus derechos en Bélgica como Migrante?</span>
+            </h4>
+            <p class="text-sm text-slate-400 leading-relaxed mb-4" id="mig-desc">
+                El argumento "te quitaré los papeles si me denuncias" es el mecanismo más utilizado por los agresores para ejercer aislamiento y dominación. En Bélgica esto es falso:
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-indigo-950">
+                    <span class="font-bold text-brand-300 block mb-1" id="mig-sub-1">Cláusulas de Salvaguarda</span>
+                    <span id="mig-body-1">Si tu permiso de residencia depende de tu reagrupación familiar y sufres violencia, existen cláusulas legales en Bélgica para mantener tu residencia de forma independiente al interponer una denuncia formal.</span>
+                </div>
+                <div class="bg-slate-900/60 p-4 rounded-xl border border-indigo-950">
+                    <span class="font-bold text-brand-300 block mb-1" id="mig-sub-2">La Ley "Stop Feminicidio" (2023)</span>
+                    <span id="mig-body-2">La legislación belga reconoce formalmente el "Control Coercitivo" (revisar tu móvil, geolocalización o exigir contraseñas) como violencia de género punible de manera penal, independientemente del estatus administrativo de la víctima.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Tool: Interactive Password Safety Tester -->
+    <section class="py-16 px-4 bg-slate-900 border-t border-indigo-950">
+        <div class="max-w-xl mx-auto text-center">
+            <h4 class="text-xl font-bold text-white mb-2" id="pwd-tester-title">Prueba de Fortaleza de Contraseñas</h4>
+            <p class="text-xs text-slate-400 mb-6" id="pwd-tester-desc">
+                Aprende a crear un acceso fuerte. No guardamos ni enviamos lo que escribas; se calcula de forma 100% privada en tu navegador.
+            </p>
+            <div class="bg-slate-950 p-6 rounded-2xl border border-indigo-950">
+                <input type="text" id="pwd-input" placeholder="Escribe un ejemplo de contraseña..." oninput="checkPasswordStrength()" class="w-full bg-slate-900 border border-indigo-900 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-all text-center">
+                
+                <!-- Feedback Elements -->
+                <div class="mt-4 flex items-center justify-between text-xs">
+                    <span class="text-slate-400" id="pwd-stat-lbl">Estado de seguridad:</span>
+                    <span id="pwd-status" class="font-bold text-red-400">Muy Débil 🚫</span>
+                </div>
+                <div class="w-full bg-slate-900 rounded-full h-1.5 mt-2 overflow-hidden">
+                    <div id="pwd-strength-bar" class="bg-red-500 h-1.5 rounded-full transition-all duration-300" style="width: 20%"></div>
+                </div>
+                <div class="mt-4 text-[11px] text-slate-400 bg-indigo-950/10 p-3 rounded-lg border border-indigo-950/50" id="pwd-tip">
+                    Evita tu nombre o fechas lógicas. Combina 4 palabras aleatorias conectadas por caracteres especiales (ej: "Mesa_Lluvia_Gato_Azul!").
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-indigo-950 py-12 px-4 text-center bg-slate-950 text-slate-500">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <p class="text-xs text-slate-400" id="footer-disc">
+                Este manual visual es una herramienta para dotar de herramientas técnicas ante situaciones de coerción. No reemplaza en ningún caso el asesoramiento jurídico profesional ni el auxilio policial inmediato.
+            </p>
+            <div class="text-[10px] text-slate-600">
+                EPNF - Entorno Personal de Navegación Fiable • Edición Especial 2026
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE CONTENT IN BOTH LANGUAGES -->
+    <script>
+        const TRANSLATIONS = {
+            es: {
+                navTitle: "KIT DE SUPERVIVENCIA DIGITAL",
+                navSubtitle: "Tu móvil, tu espacio, tu libertad",
+                heroTag: "Manual Visual Interactivo",
+                heroTitle: 'Visualiza tu Autodefensa contra la <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Ciberviolencia</span>',
+                heroDesc: "Explora los gráficos interactivos diseñados para comprender, prevenir y actuar de forma inmediata frente al acoso y el control digital.",
+                btnHero1: "Explorar Radar de Riesgos",
+                btnHero2: "Ver Escudo Protector",
+                
+                tabs: {
+                    tab1: "1. Radar de Amenazas",
+                    tab2: "2. Capas de Prevención",
+                    tab3: "3. Protocolo de Emergencia",
+                    tab4: "4. Cortafuegos EPNF",
+                    tab5: "5. Mapa de Aliados"
+                },
+
+                cap1: {
+                    num: "Capítulo 1",
+                    title: "Nombra la Violencia: El Radar de Riesgos",
+                    desc: "Haz clic sobre cualquier amenaza tecnológica para revelar cómo opera y el consejo de supervivencia digital aplicable."
+                },
+
+                cap2: {
+                    num: "Capítulo 2",
+                    title: "Escúdate: Las 4 Capas de Prevención Activa",
+                    desc: "La prevención es tu autodefensa digital. Haz clic en las diferentes capas del escudo para ver cómo blindar tu sistema de comunicación."
+                },
+
+                cap3: {
+                    num: "Capítulo 3",
+                    title: "Defiéndete: Protocolo de Emergencia",
+                    desc: "Si las medidas de prevención fallaron, activa esta hoja de ruta inmediata. Haz clic en cada paso para ver las instrucciones críticas."
+                },
+
+                cap4: {
+                    num: "Capítulo 4",
+                    title: "Tus Aliados y Marco Legal Belga",
+                    desc: "Conoce las instituciones públicas y de ayuda social en Bélgica dispuestas a proteger tu libertad digital. No estás sola/solo."
+                },
+
+                cap5: {
+                    num: "Capítulo 5",
+                    title: "El Cortafuegos Humano (Modelo EPNF)",
+                    desc: "El Entorno Personal de Navegación Fiable es tu mayor escudo humano. Tres personas que actúan como guardianes de tu realidad."
+                },
+
+                inspectorDefault: {
+                    subtitle: "AMENAZA SELECCIONADA",
+                    title: "Selecciona una tarjeta",
+                    desc: "La ciberviolencia adopta muchas formas a menudo sutiles. Selecciona una de las amenazas de la izquierda para ver su explicación y consejos de acción detallados.",
+                    advice: "Nadie tiene derecho a invadir tu privacidad. Configura correctamente tus dispositivos para protegerte."
+                },
+
+                threats: [
+                    {
+                        id: "stalking",
+                        title: "Acoso y Acecho (Cyberstalking)",
+                        badge: "Control de Movimiento",
+                        desc: "No es preocupación ni interés, es vigilancia sistemática. Monitorizar tus redes sociales constantemente, controlar cada comentario y exigirte la localización física.",
+                        advice: "Desactiva todo tipo de geolocalización automática de las fotos de tu cámara y en las apps más expuestas (Maps, WhatsApp)."
+                    },
+                    {
+                        id: "hacking",
+                        title: "Violation de l'Intimité (Hacking)",
+                        badge: "Invasión Privada",
+                        desc: "Acceder sin permiso a tus fotos, revisar tus conversaciones, robar contraseñas o exigir la sesión abierta de tus redes en sus dispositivos.",
+                        advice: "Nadie tiene derecho a exigir tus claves. La confianza reside en el respeto, no en la transparencia abusiva."
+                    },
+                    {
+                        id: "sextorsion",
+                        title: "Sextorsión y Revenge Porn",
+                        badge: "Amenaza Íntima",
+                        desc: "Chantajearte con publicar tus fotos o vídeos privados a cambio de favores, dinero, sumisión u obediencia, difundiéndolos para humillarte.",
+                        advice: "La culpa es de quien comparte contenido sin consentimiento, nunca de quien sale en él. Consulta stopncii.org."
+                    },
+                    {
+                        id: "deepfake",
+                        title: "Deepfakes por Inteligencia Artificial",
+                        badge: "Suplantación Avanzada",
+                        desc: "Usar herramientas de IA para insertar tu cara en imágenes o vídeos falsos de contenido erótico para destruirte mentalmente.",
+                        advice: "Esta agresión es denunciable penalmente en Bélgica como agresión sexual digital de inmediato."
+                    },
+                    {
+                        id: "stalkerware",
+                        title: "Software Espía (Stalkerware)",
+                        badge: "Infiltración Total",
+                        desc: "Programas ocultos (ej: 'Battery Saver') que retransmiten llamadas, mensajes, audio ambiente y geolocalización continua en segundo plano.",
+                        advice: "Si tu batería se agota muy rápido o se calienta sin usarlo, revisa las aplicaciones sospechosas instaladas."
+                    },
+                    {
+                        id: "gaslighting",
+                        title: "Gaslighting Digital",
+                        badge: "Tortura Psicológica",
+                        desc: "Acceder a tus perfiles de forma sigilosa para borrar correos, alterar estados o mover chats para hacerte dudar de tu propia memoria.",
+                        advice: "Haz copias independientes de seguridad y cambia contraseñas a un formato complejo de palabras aleatorias."
+                    }
+                ],
+
+                shieldLayers: {
+                    1: {
+                        title: "Capa de Autenticación de Acceso",
+                        desc: "El 'Cerrojo' de Seguridad: Tu primera barrera debe bloquear cualquier acceso no autorizado. Nunca confíes solo en una contraseña básica. Activa siempre la Verificación en Dos Pasos (2FA).",
+                        tips: [
+                            "Activa la Verificación en 2 Pasos (2FA) en todos tus perfiles esenciales.",
+                            "Usa apps de autenticación como Google Authenticator o Authy en lugar de SMS."
+                        ]
+                    },
+                    2: {
+                        title: "Capa de Gestión de Sesiones",
+                        desc: "Limpieza de Sesiones Abiertas: Si te has conectado en dispositivos ajenos, corres peligro de que miren tu información en tiempo real. Cierra remotamente todo dispositivo no verificado.",
+                        tips: [
+                            "Ve a Ajustes > Seguridad > Dónde has iniciado sesión, y dale a 'Cerrar todas las sesiones'.",
+                            "Fuerza a todos los dispositivos abiertos a volver a pedir tu contraseña nueva."
+                        ]
+                    },
+                    3: {
+                        title: "Capa de Privacidad del Contenido",
+                        desc: "Blindaje de Imágenes y Mensajes: Protege tu intimidad usando redes con sistemas criptográficos eficientes y filtros que impidan el ciberacoso directo.",
+                        tips: [
+                            "Usa Telegram o Signal para chats íntimos; activa el bloqueo de descargas.",
+                            "Utiliza STOPNCII.ORG para crear huellas digitales que bloqueen la difusión de fotos."
+                        ]
+                    },
+                    4: {
+                        title: "Capa de Rastreo y Geolocalización",
+                        desc: "Invisibilidad de Ubicación: Los metadatos de las fotos o las redes pueden revelar dónde estás físicamente en cada segundo. Desactiva el rastro constante.",
+                        tips: [
+                            "Desactiva la ubicación dentro de la cámara de fotos de tu móvil.",
+                            "Evita compartir en directo dónde estás; publica tus salidas cuando regreses a casa."
+                        ]
+                    }
+                },
+
+                emergencySteps: {
+                    1: {
+                        title: "Guarda las Pruebas",
+                        desc: "Crea capturas donde sea claramente visible la barra de dirección web (URL), el nombre de usuario del perfil, la fecha, hora y texto del ataque. Almacena este contenido fuera de tu dispositivo (en el Cloud de forma oculta o compártelo de inmediato con un amigo de confianza)."
+                    },
+                    2: {
+                        title: "Botón del Pánico (Kill Switch)",
+                        desc: "Corta el acceso de raíz. Entra a tu correo raíz (el que controla el registro de tus redes sociales), cambia la clave a una imposible de adivinar y cierra las sesiones de todos los dispositivos activos en el menú de seguridad de Google, iCloud o Facebook."
+                    },
+                    3: {
+                        title: "Bloqueo y Reporte Colectivo",
+                        desc: "Bloquea al agresor inmediatamente, no dejes que intente intimidarte ni des explicaciones. Coordina de inmediato con tus personas del EPNF para realizar un reporte conjunto a la plataforma con el objetivo de congelar la cuenta agresora."
+                    }
+                },
+
+                epnf: {
+                    subtitle: "¿Cómo funciona un cortafuegos de supervivencia digital?",
+                    body: "No intentes lidiar con la manipulación y la vigilancia cibernética de manera aislada. Un grupo mínimo de tres personas de confianza actúa como un termómetro de la realidad para mantenerte a salvo.",
+                    envelopeTitle: "La Estrategia del Sobre de Seguridad",
+                    envelopeDesc: "Entrega un sobre cerrado con copias físicas de tus credenciales de seguridad indispensables (códigos de recuperación de correo, código PUK, claves maestras) a uno de tus guardianes. Si tu cuenta o dispositivo es hackeado y controlado por tu agresor, tendrás un plan B seguro para recuperar tu identidad fuera de tu domicilio."
+                },
+
+                mig: {
+                    title: "¿Cuáles son tus derechos en Bélgica como Migrante?",
+                    desc: "El argumento 'te quitaré los papeles si me denuncias' es el mecanismo más utilizado por los agresores para ejercer aislamiento y dominación. En Bélgica esto es falso:",
+                    sub1: "Cláusulas de Salvaguarda",
+                    body1: "Si tu permiso de residencia depende de tu reagrupación familiar y sufres violencia, existen cláusulas legales en Bélgica para mantener tu residencia de forma independiente al interponer una denuncia formal.",
+                    sub2: "La Ley 'Stop Feminicidio' (2023)",
+                    body2: "La legislación belga reconoce formalmente el 'Control Coercitivo' (revisar tu móvil, geolocalización o exigir contraseñas) como violencia de género punible de manera penal, independientemente del estatus administrativo de la víctima."
+                },
+
+                pwd: {
+                    title: "Prueba de Fortaleza de Contraseñas",
+                    desc: "Aprende a crear un acceso fuerte. No guardamos ni enviamos lo que escribas; se calcula de forma 100% privada en tu navegador.",
+                    statLbl: "Estado de seguridad:",
+                    weak: "Muy Débil 🚫",
+                    mid: "Moderada ⚠️",
+                    strong: "Fuerte y Segura! 🛡️",
+                    tip: 'Evita tu nombre o fechas lógicas. Combina 4 palabras aleatorias conectadas por caracteres especiales (ej: "Mesa_Lluvia_Gato_Azul!").'
+                },
+
+                footerDisc: "Este manual visual es una herramienta para dotar de herramientas técnicas ante situaciones de coerción. No reemplaza en ningún caso el asesoramiento jurídico profesional ni el auxilio policial inmediato."
+            },
+
+            fr: {
+                navTitle: "KIT DE SURVIE NUMÉRIQUE",
+                navSubtitle: "Ton portable, ton espace, ta liberté",
+                heroTag: "Manuel Visuel Interactif",
+                heroTitle: 'Visualise ton Autodéfense contre la <span class="bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">Cyberviolence</span>',
+                heroDesc: "Explore les graphiques interactifs conçus pour comprendre, prévenir et agir immédiatement face au harcèlement et au contrôle numérique.",
+                btnHero1: "Explorer le Radar de Risques",
+                btnHero2: "Voir le Bouclier Protecteur",
+                
+                tabs: {
+                    tab1: "1. Radar des Menaces",
+                    tab2: "2. Couches de Prévention",
+                    tab3: "3. Protocole d'Urgence",
+                    tab4: "4. Entourage EPNF",
+                    tab5: "5. Carte des Alliés"
+                },
+
+                cap1: {
+                    num: "Chapitre 1",
+                    title: "Nomme la Violence : Le Radar de Risques",
+                    desc: "Clique sur n'importe quelle menace technologique pour révéler comment elle fonctionne et le conseil de survie numérique applicable."
+                },
+
+                cap2: {
+                    num: "Chapitre 2",
+                    title: "Protège-toi : Les 4 Couches de Prévention Active",
+                    desc: "La prévention est ton autodéfense numérique. Clique sur les différentes couches du bouclier pour voir comment blinder tes communications."
+                },
+
+                cap3: {
+                    num: "Chapitre 3",
+                    title: "Défends-toi : Protocole d'Urgence",
+                    desc: "Si les mesures préventives ont échoué, active ce protocole immédiat. Clique sur chaque étape pour voir les instructions critiques."
+                },
+
+                cap4: {
+                    num: "Chapitre 4",
+                    title: "Tes Alliés et le Cadre Légal Belge",
+                    desc: "Découvre les institutions publiques et d'aide sociale en Belgique prêtes à protéger ta liberté numérique. Tu n'es pas seule/seul."
+                },
+
+                cap5: {
+                    num: "Chapitre 5",
+                    title: "L'Entourage Humain (Modèle EPNF)",
+                    desc: "L'Entourage Personnel de Navigation Fiable est ton plus grand bouclier humain. Trois personnes de confiance agissant comme gardiens."
+                },
+
+                inspectorDefault: {
+                    subtitle: "MENACE SÉLECTIONNÉE",
+                    title: "Sélectionne une carte",
+                    desc: "La cyberviolence prend de nombreuses formes, souvent subtiles. Sélectionne une menace sur la gauche pour voir son explication et les conseils d'action détaillés.",
+                    advice: "Personne n'a le droit d'envahir ta vie privée. Configure correctement tes appareils pour te protéger."
+                },
+
+                threats: [
+                    {
+                        id: "stalking",
+                        title: "Cyberstalking (Harcèlement et Traque)",
+                        badge: "Contrôle des Mouvements",
+                        desc: "Ce n'est pas de l'inquiétude ni de l'amour, c'est de la surveillance. Surveiller tes réseaux, commenter systématiquement pour marquer un territoire ou exiger ta position physique.",
+                        advice: "Désactive la géolocalisation automatique des photos de ton appareil photo et dans les apps les plus exposées (Maps, WhatsApp)."
+                    },
+                    {
+                        id: "hacking",
+                        title: "Violation de l'Intimité (Hacking)",
+                        badge: "Invasion de la Vie Privée",
+                        desc: "Accéder sans autorisation à tes photos, lire tes messages privées, voler tes mots de passe ou exiger de laisser ta session ouverte.",
+                        advice: "Personne n'a le droit d'exiger tes mots de passe. La confiance repose sur le respect de la vie privée, non sur une transparence forcée."
+                    },
+                    {
+                        id: "sextorsion",
+                        title: "Sextorsion et Revenge Porn",
+                        badge: "Menace Intime",
+                        desc: "Faire du chantage en menaçant de diffuser tes photos ou vidéos privées en échange d'argent, de faveurs, de soumission, ou les publier pour t'humilier.",
+                        advice: "La faute revient à celui qui partage sans consentement, jamais à celui qui apparaît sur l'image. Visite stopncii.org."
+                    },
+                    {
+                        id: "deepfake",
+                        title: "Deepfakes par Intelligence Artificielle",
+                        badge: "Usurpation par l'IA",
+                        desc: "Utiliser des outils d'IA pour insérer ton visage sur des images ou vidéos à caractère pornographique pour te détruire psychologiquement.",
+                        advice: "Cette pratique est punissable par la loi en Belgique comme une forme d'agression sexuelle numérique de plein droit."
+                    },
+                    {
+                        id: "stalkerware",
+                        title: "Logiciels Espions (Stalkerware)",
+                        badge: "Infiltration Totale",
+                        desc: "Applications camouflées (ex: 'Battery Saver') qui interceptent appels, messages, audio ambiant et coordonnées GPS en arrière-plan.",
+                        advice: "Si ta batterie s'épuise trop vite ou chauffe sans utilisation, vérifie les applications récemment installées."
+                    },
+                    {
+                        id: "gaslighting",
+                        title: "Gaslighting Numérique",
+                        badge: "Torture Psychologique",
+                        desc: "Accéder sournoisement à ton compte pour supprimer des messages, modifier des statuts et te faire douter de ta propre mémoire et de la réalité.",
+                        advice: "Fais des sauvegardes indépendantes et change ton mot de passe avec une suite complexe de mots aléatoires."
+                    }
+                ],
+
+                shieldLayers: {
+                    1: {
+                        title: "Couche d'Authentification d'Accès",
+                        desc: "Le 'Verrou' de Sécurité : Ta première barrière doit empêcher l'accès non autorisé. Ne fais jamais confiance à un simple mot de passe. Active toujours l'authentification en deux étapes (2FA).",
+                        tips: [
+                            "Active la vérification en 2 étapes (2FA) sur l'ensemble de tes comptes importants.",
+                            "Privilégie les apps comme Google Authenticator ou Authy au lieu des SMS."
+                        ]
+                    },
+                    2: {
+                        title: "Couche de Gestion de Sessions",
+                        desc: "Nettoyage des Sessions Actives : Si tu t'es connecté sur des ordinateurs publics ou tiers, veille à couper l'accès en temps réel à distance.",
+                        tips: [
+                            "Rends-toi dans Paramètres > Sécurité > Où tu es connecté, et clique sur 'Déconnexion globale'.",
+                            "Force tous les appareils à exiger ton nouveau mot de passe."
+                        ]
+                    },
+                    3: {
+                        title: "Couche de Confidentialité des Données",
+                        desc: "Protection des Images et Messages : Blinde tes conversations en utilisant des canaux chiffrés efficaces et des outils contre la diffusion d'images intimes.",
+                        tips: [
+                            "Utilise Telegram ou Signal pour tes échanges de photos intimes en désactivant le téléchargement.",
+                            "Configure ton profil sur STOPNCII.ORG pour empêcher la diffusion non-consentie d'images."
+                        ]
+                    },
+                    4: {
+                        title: "Couche de Traque et Localisation",
+                        desc: "Invisibilité et Position GPS : Les métadonnées de tes images ou applications peuvent révéler ta position exacte. Coupe les accès abusifs.",
+                        tips: [
+                            "Désactive les autorisations GPS de l'appareil photo dans tes paramètres système.",
+                            "Attends d'être rentré chez toi pour publier tes sorties en extérieur sur les réseaux."
+                        ]
+                    }
+                },
+
+                emergencySteps: {
+                    1: {
+                        title: "Garde les Preuves",
+                        desc: "Fais des captures d'écran complètes affichant la barre d'adresse (URL), le profil de l'agresseur, l'heure, la date et les messages. Enregistre-les sur le cloud de façon invisible ou envoie-les à un contact sûr."
+                    },
+                    2: {
+                        title: "Bouton Panique (Kill Switch)",
+                        desc: "Coupe l'accès à la racine. Connecte-toi à ta boîte mail principale, change ton mot de passe pour un mot de passe très fort, puis force la fermeture globale des sessions sur Facebook, Google ou iCloud."
+                    },
+                    3: {
+                        title: "Blocage et Signalement Collectif",
+                        desc: "Bloque l'agresseur sans lui laisser le temps de s'expliquer. Organise-toi avec ton entourage EPNF pour lancer des signalements en masse afin que la plateforme gèle au plus vite son compte."
+                    }
+                },
+
+                epnf: {
+                    subtitle: "Comment fonctionne un entourage de survie numérique ?",
+                    body: "Ne fais pas face à la surveillance et la manipulation à travers les écrans de manière isolée. Un réseau de trois contacts fiables sert de thermomètre de réalité pour veiller sur toi.",
+                    envelopeTitle: "La Stratégie de l'Enveloppe de Sécurité",
+                    envelopeDesc: "Donne une enveloppe scellée contenant des copies papier de tes codes cruciaux (codes de secours de messagerie, codes PUK de ta carte SIM, mots de passe maîtres) à un de tes gardiens. En cas de vol d'identité ou de perte d'accès, tu as ainsi un plan de récupération sécurisé hors de chez toi."
+                },
+
+                mig: {
+                    title: "Quels sont tes droits en Belgique en tant que Migrante ?",
+                    desc: "Le chantage lié aux papiers et au permis de séjour est l'arme de manipulation par excellence des abuseurs. En Belgique, la réalité juridique te protège :",
+                    sub1: "Clauses de Sauvegarde",
+                    body1: "Si ton séjour dépend du regroupement familial et que tu es victime de violence domestique ou de harcèlement, il existe des clauses légales pour conserver tes droits de séjour de manière indépendante en cas de signalement.",
+                    sub2: "Loi 'Stop Féminicide' (2023)",
+                    body2: "La loi belge punit formellement le 'Contrôle Coercitif' (espionner ton mobile, traquer ta localisation ou exiger tes accès) comme de la violence de genre criminelle, indépendamment de ton statut administratif."
+                },
+
+                pwd: {
+                    title: "Testeur de Robustesse de Mot de Passe",
+                    desc: "Apprends à concevoir une clé forte. Rien n'est envoyé ou stocké, le calcul est entièrement local et anonyme sur ton terminal.",
+                    statLbl: "Niveau de sécurité :",
+                    weak: "Très Faible 🚫",
+                    mid: "Moyen ⚠️",
+                    strong: "Fort et Sécurisé ! 🛡️",
+                    tip: "Évite tes informations personnelles ou dates logiques. Assemble 4 mots aléatoires liés par des symboles (ex: 'Table_Pluie_Chat_Vert!')."
+                },
+
+                footerDisc: "Ce manuel visuel est un outil technique d'assistance face à la manipulation et au contrôle numérique. Il ne saurait en aucun cas se substituer à une consultation juridique formelle ou à l'assistance des services d'urgence."
+            }
+        };
+
+        let currentLang = 'es';
+        let activeShieldLayer = 1;
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle active classes on buttons
+            const btnEs = document.getElementById('btn-lang-es');
+            const btnFr = document.getElementById('btn-lang-fr');
+            
+            if (lang === 'es') {
+                btnEs.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 bg-brand-600 text-white";
+                btnFr.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 text-slate-400 hover:text-slate-200";
+            } else {
+                btnFr.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 bg-brand-600 text-white";
+                btnEs.className = "px-3 py-1.5 text-xs font-semibold rounded-md transition-all duration-300 text-slate-400 hover:text-slate-200";
+            }
+
+            updateUI();
+        }
+
+        function updateUI() {
+            const t = TRANSLATIONS[currentLang];
+            
+            // Header
+            document.getElementById('txt-nav-title').innerText = t.navTitle;
+            document.getElementById('txt-nav-subtitle').innerText = t.navSubtitle;
+            
+            // Hero
+            document.getElementById('hero-tag').innerText = t.heroTag;
+            document.getElementById('hero-title').innerHTML = t.heroTitle;
+            document.getElementById('hero-desc').innerText = t.heroDesc;
+            document.getElementById('btn-hero-1').innerText = t.btnHero1;
+            document.getElementById('btn-hero-2').innerText = t.btnHero2;
+
+            // Tabs
+            document.getElementById('tab-1').innerText = t.tabs.tab1;
+            document.getElementById('tab-2').innerText = t.tabs.tab2;
+            document.getElementById('tab-3').innerText = t.tabs.tab3;
+            document.getElementById('tab-4').innerText = t.tabs.tab4;
+            document.getElementById('tab-5').innerText = t.tabs.tab5;
+
+            // Chapters Headers
+            document.getElementById('cap-1-num').innerText = t.cap1.num;
+            document.getElementById('cap-1-title').innerText = t.cap1.title;
+            document.getElementById('cap-1-desc').innerText = t.cap1.desc;
+
+            document.getElementById('cap-2-num').innerText = t.cap2.num;
+            document.getElementById('cap-2-title').innerText = t.cap2.title;
+            document.getElementById('cap-2-desc').innerText = t.cap2.desc;
+
+            document.getElementById('cap-3-num').innerText = t.cap3.num;
+            document.getElementById('cap-3-title').innerText = t.cap3.title;
+            document.getElementById('cap-3-desc').innerText = t.cap3.desc;
+
+            document.getElementById('cap-4-num').innerText = t.cap4.num;
+            document.getElementById('cap-4-title').innerText = t.cap4.title;
+            document.getElementById('cap-4-desc').innerText = t.cap4.desc;
+
+            document.getElementById('cap-5-num').innerText = t.cap5.num;
+            document.getElementById('cap-5-title').innerText = t.cap5.title;
+            document.getElementById('cap-5-desc').innerText = t.cap5.desc;
+
+            // Render Threat Cards
+            renderThreatCards();
+            resetInspector();
+
+            // Refresh Active Shield Layer & Details
+            selectShieldLayer(activeShieldLayer);
+
+            // Emergency Timeline
+            document.getElementById('em-title-1').innerText = t.emergencySteps[1].title;
+            document.getElementById('em-title-2').innerText = t.emergencySteps[2].title;
+            document.getElementById('em-title-3').innerText = t.emergencySteps[3].title;
+            showEmergencyStep(1); // default step show
+
+            // EPNF Area
+            document.getElementById('epnf-subtitle').innerText = t.epnf.subtitle;
+            document.getElementById('epnf-body').innerText = t.epnf.body;
+            document.getElementById('envelope-title').innerText = t.epnf.envelopeTitle;
+            document.getElementById('envelope-desc').innerText = t.epnf.envelopeDesc;
+            document.getElementById('guard-title-1').innerText = currentLang === 'es' ? "Guardián 1" : "Gardien 1";
+            document.getElementById('guard-title-2').innerText = currentLang === 'es' ? "Guardián 2" : "Gardien 2";
+            document.getElementById('guard-title-3').innerText = currentLang === 'es' ? "Guardián 3" : "Gardien 3";
+
+            // Support Directories Labeling
+            document.getElementById('cat-urg').innerText = currentLang === 'es' ? "URGENTE" : "URGENT";
+            document.getElementById('cat-sop').innerText = currentLang === 'es' ? "Apoyo Emocional" : "Soutien Émotionnel";
+            document.getElementById('cat-leg').innerText = currentLang === 'es' ? "Ayuda Legal" : "Aide Légale";
+            document.getElementById('cat-soc').innerText = currentLang === 'es' ? "Apoyo Social" : "Soutien Social";
+            
+            document.getElementById('dir-eva').innerText = currentLang === 'es' ? "Unidad de policía de Bruselas especialmente formada para tratar con mujeres y minorías víctimas de violencia de género digital." : "Unité de police de Bruxelles spécifiquement formée pour traiter avec les femmes et minorités victimes de cyberviolence de genre.";
+            document.getElementById('dir-ecoute').innerText = currentLang === 'es' ? "Línea telefónica de ayuda gratuita y totalmente anónima para escuchar, asesorar y acompañar en momentos críticos de violencia." : "Ligne d'aide téléphonique gratuite et anonyme 24h/24 et 7j/7 pour écouter, conseiller et accompagner face aux violences.";
+            document.getElementById('dir-maisons').innerText = currentLang === 'es' ? "Espacios comunitarios de justicia que proveen abogados y asistentes sociales independientes de manera gratuita para guiarte en denuncias." : "Services communautaires de justice fournissant des conseils d'avocats et d'assistants sociaux gratuitement pour t'orienter.";
+            document.getElementById('dir-maisons-footer').innerText = currentLang === 'es' ? "Gratuito en cada municipio" : "Gratuit dans chaque commune";
+            document.getElementById('dir-women').innerText = currentLang === 'es' ? "Servicio dedicado a dar asistencia jurídica, psicosocial, apoyo al migrante y acompañamiento especializado frente al control." : "Service dédié à l'assistance juridique, psychologique et sociale multilingue pour t'orienter de manière indépendante.";
+            document.getElementById('dir-women-sub').innerText = currentLang === 'es' ? "Asociación plurilingüe" : "Asociative plurilingue";
+
+            // Migrant Rights
+            document.getElementById('mig-title').innerText = t.mig.title;
+            document.getElementById('mig-desc').innerText = t.mig.desc;
+            document.getElementById('mig-sub-1').innerText = t.mig.sub1;
+            document.getElementById('mig-body-1').innerText = t.mig.body1;
+            document.getElementById('mig-sub-2').innerText = t.mig.sub2;
+            document.getElementById('mig-body-2').innerText = t.mig.body2;
+
+            // Password Area
+            document.getElementById('pwd-tester-title').innerText = t.pwd.title;
+            document.getElementById('pwd-tester-desc').innerText = t.pwd.desc;
+            document.getElementById('pwd-stat-lbl').innerText = t.pwd.statLbl;
+            document.getElementById('pwd-tip').innerText = t.pwd.tip;
+            checkPasswordStrength();
+
+            // Footer
+            document.getElementById('footer-disc').innerText = t.footerDisc;
+        }
+
+        function renderThreatCards() {
+            const grid = document.getElementById('threats-grid');
+            grid.innerHTML = '';
+            
+            const list = TRANSLATIONS[currentLang].threats;
+            
+            list.forEach((t) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/60 hover:bg-slate-900 border border-indigo-950/80 hover:border-brand-500/40 rounded-xl p-4 cursor-pointer transition-all duration-300 hover:scale-[1.01]";
+                card.onclick = () => selectThreat(t.id);
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-[9px] font-extrabold text-brand-300 tracking-wider bg-brand-500/10 border border-brand-500/20 px-2 py-0.5 rounded-full">${t.badge}</span>
+                        <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                    </div>
+                    <h5 class="text-sm font-bold text-white mb-1">${t.title}</h5>
+                    <p class="text-[11px] text-slate-400 line-clamp-2">${t.desc}</p>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectThreat(id) {
+            const t = TRANSLATIONS[currentLang].threats.find(item => item.id === id);
+            if(!t) return;
+
+            document.getElementById('inspector-title').innerText = t.title;
+            document.getElementById('inspector-desc').innerText = t.desc;
+            document.getElementById('inspector-advice').innerText = t.advice;
+
+            // Visual feedback on card
+            const container = document.getElementById('inspector-card');
+            container.classList.add('scale-[1.01]', 'border-brand-500');
+            setTimeout(() => {
+                container.classList.remove('scale-[1.01]', 'border-brand-500');
+            }, 300);
+        }
+
+        function resetInspector() {
+            const def = TRANSLATIONS[currentLang].inspectorDefault;
+            document.getElementById('inspector-subtitle').innerText = def.subtitle;
+            document.getElementById('inspector-title').innerText = def.title;
+            document.getElementById('inspector-desc').innerText = def.desc;
+            document.getElementById('inspector-advice').innerText = def.advice;
+        }
+
+        function selectShieldLayer(layer) {
+            activeShieldLayer = layer;
+            const shieldData = TRANSLATIONS[currentLang].shieldLayers[layer];
+            
+            // Visual Update of Tab states
+            for(let i=1; i<=4; i++) {
+                const tab = document.getElementById(`layer-tab-${i}`);
+                if(i === layer) {
+                    tab.className = "flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border transition-all duration-300 bg-brand-600/20 border-brand-500 text-brand-300";
+                } else {
+                    tab.className = "flex-1 py-3 px-2 text-center text-xs font-bold rounded-xl border border-indigo-950 text-slate-400 bg-slate-900/40 hover:bg-slate-900";
+                }
+            }
+
+            // Visual update of SVG components
+            const r4 = document.getElementById('shield-ring-4');
+            const r3 = document.getElementById('shield-ring-3');
+            const r2 = document.getElementById('shield-ring-2');
+            const core = document.getElementById('shield-core');
+
+            // Reset SVG layers look
+            r4.classList.replace('stroke-brand-500', 'stroke-slate-700');
+            r3.classList.replace('stroke-brand-500', 'stroke-slate-600');
+            r2.classList.replace('stroke-brand-500', 'stroke-slate-500');
+            core.classList.replace('fill-brand-500/40', 'fill-brand-600/20');
+
+            // Apply highlighting to active SVG element
+            if(layer === 4) {
+                r4.classList.replace('stroke-slate-700', 'stroke-brand-500');
+                document.getElementById('lbl-layer-interactive').innerText = currentLang === 'es' ? "Capa 4: Geolocalización" : "Couche 4: Géolocalisation";
+            } else if (layer === 3) {
+                r3.classList.replace('stroke-slate-600', 'stroke-brand-500');
+                document.getElementById('lbl-layer-interactive').innerText = currentLang === 'es' ? "Capa 3: Contenidos" : "Couche 3: Contenus";
+            } else if (layer === 2) {
+                r2.classList.replace('stroke-slate-500', 'stroke-brand-500');
+                document.getElementById('lbl-layer-interactive').innerText = currentLang === 'es' ? "Capa 2: Sesiones" : "Couche 2: Sessions";
+            } else if (layer === 1) {
+                core.classList.replace('fill-brand-600/20', 'fill-brand-500/40');
+                document.getElementById('lbl-layer-interactive').innerText = currentLang === 'es' ? "Capa 1: Acceso Cerrojo" : "Couche 1: Accès Verrou";
+            }
+
+            // Explanatory Panel Update
+            document.getElementById('layer-title').innerText = shieldData.title;
+            document.getElementById('layer-desc').innerText = shieldData.desc;
+            document.getElementById('layer-badge').innerText = `CAPA ${layer}`;
+            
+            const listContainer = document.getElementById('layer-tips-list');
+            listContainer.innerHTML = '';
+            shieldData.tips.forEach(tip => {
+                const li = document.createElement('li');
+                li.className = "flex items-start gap-2";
+                li.innerHTML = `
+                    <svg class="w-4 h-4 text-brand-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                    <span>${tip}</span>
+                `;
+                listContainer.appendChild(li);
+            });
+        }
+
+        function showEmergencyStep(step) {
+            const stepData = TRANSLATIONS[currentLang].emergencySteps[step];
+            
+            // Highlight step buttons
+            for (let i = 1; i <= 3; i++) {
+                const btn = document.getElementById(`emergency-step-btn-${i}`);
+                if (i === step) {
+                    btn.className = "w-12 h-12 rounded-xl bg-brand-600 text-white border-2 border-brand-400 flex items-center justify-center font-black text-lg mb-4 shadow-lg transition-all scale-105";
+                } else {
+                    btn.className = "w-12 h-12 rounded-xl bg-indigo-950 border border-brand-500/30 flex items-center justify-center font-black text-brand-400 text-lg mb-4 shadow-lg hover:bg-slate-800 transition-all";
+                }
+            }
+
+            // Update Detail Box
+            document.getElementById('em-detail-title').innerText = stepData.title;
+            document.getElementById('em-detail-desc').innerText = stepData.desc;
+        }
+
+        function checkPasswordStrength() {
+            const pwd = document.getElementById('pwd-input').value;
+            const bar = document.getElementById('pwd-strength-bar');
+            const status = document.getElementById('pwd-status');
+            const label = TRANSLATIONS[currentLang].pwd;
+
+            if(!pwd) {
+                bar.style.width = "10%";
+                bar.className = "bg-red-500 h-1.5 rounded-full transition-all duration-300";
+                status.innerText = label.weak;
+                status.className = "font-bold text-red-500";
+                return;
+            }
+
+            let score = 0;
+            if(pwd.length > 6) score += 1;
+            if(pwd.length > 10) score += 1;
+            if(/[A-Z]/.test(pwd)) score += 1;
+            if(/[0-9]/.test(pwd)) score += 1;
+            if(/[^A-Za-z0-9]/.test(pwd)) score += 1;
+
+            if (score <= 2) {
+                bar.style.width = "30%";
+                bar.className = "bg-red-500 h-1.5 rounded-full transition-all duration-300";
+                status.innerText = label.weak;
+                status.className = "font-bold text-red-400";
+            } else if (score <= 4) {
+                bar.style.width = "65%";
+                bar.className = "bg-amber-500 h-1.5 rounded-full transition-all duration-300";
+                status.innerText = label.mid;
+                status.className = "font-bold text-amber-400";
+            } else {
+                bar.style.width = "100%";
+                bar.className = "bg-emerald-500 h-1.5 rounded-full transition-all duration-300";
+                status.innerText = label.strong;
+                status.className = "font-bold text-emerald-400";
+            }
+        }
+
+        // Initialize App
+        window.onload = function() {
+            updateUI();
+        }
+    </script>
+</body>
+</html>
